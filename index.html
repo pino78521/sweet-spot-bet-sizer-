@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweet-Spot Bet Sizer + EV</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Sweet-Spot Bet Sizer + EV</h1>
+    <p>Equal To-Win sizing • Opponent ML • Vig-Free Probabilities • Expected Value</p>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-tab="sizer">Sweet-Spot Bet Sizer</button>
+    <button class="tab" data-tab="straight">Straight Payout + EV</button>
+  </nav>
+  <main class="container">
+    <section id="sizer" class="panel active">
+      <div class="card">
+        <div class="row">
+          <label><input type="radio" name="mode" value="budget" checked> Budget Mode</label>
+          <label><input type="radio" name="mode" value="towin"> To-Win Mode</label>
+        </div>
+        <div class="grid">
+          <div><label>Weekly Budget ($)</label><input id="budget" type="number" step="0.01" value="1000"></div>
+          <div><label>To-Win Target per Bet ($)</label><input id="towinTarget" type="number" step="0.01" value="100"></div>
+          <div><label>Number of Rows</label><input id="rowCount" type="number" min="1" max="100" value="16"></div>
+          <div class="buttons">
+            <button id="addRows">Add Rows</button>
+            <button id="clearRows" class="secondary">Clear</button>
+            <button id="calcSizer" class="primary">Calculate</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="sizerTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Your ML</th><th>Opponent ML</th><th>Factor</th><th>Stake ($)</th>
+                <th>To-Win ($)</th><th>Total Return ($)</th><th>Fair Win %</th><th>EV ($)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4" class="right">Totals</td>
+                <td id="s_totalStake">0.00</td><td id="s_totalToWin">0.00</td><td id="s_totalReturn">0.00</td><td id="s_avgFair">—</td><td id="s_totalEV">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="straight" class="panel">
+      <div class="card">
+        <div class="grid">
+          <div><label>Your Moneyline</label><input id="sp_ml" type="number" placeholder="-150"></div>
+          <div><label>Opponent Moneyline (optional)</label><input id="sp_opp" type="number" placeholder="+130"></div>
+          <div><label>Stake ($)</label><input id="sp_stake" type="number" step="0.01" placeholder="100"></div>
+          <div class="buttons">
+            <button id="sp_calc" class="primary">Calculate</button>
+            <button id="sp_clear" class="secondary">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results">
+        <div class="box"><h3>Basic Payout</h3><p>Profit: <strong id="sp_profit">0.00</strong></p><p>Total Return: <strong id="sp_return">0.00</strong></p><p>Factor: <strong id="sp_factor">—</strong></p></div>
+        <div class="box"><h3>Vig-Free (if Opponent ML provided)</h3><p>Fair Win %: <strong id="sp_fair">—</strong></p><p>EV ($): <strong id="sp_ev">—</strong></p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><small>Upload to GitHub Pages.</small></footer>
+  <script defer src="assets/script.js"></script>
+</body>
+</html>

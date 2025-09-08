@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simple EV Check</title></head>
+<body><h2>Simple EV Check</h2><label>Your ML <input id="ml" type="number"></label><label>Opponent ML <input id="opp" type="number"></label><label>Stake <input id="stake" type="number"></label><button id="go">Calculate</button><pre id="out"></pre>
+<script>
+function p(ml){if(!ml)return null;ml=Number(ml);return ml<0?Math.abs(ml)/(Math.abs(ml)+100):100/(ml+100);}
+function norm(a,b){const s=a+b;return[a/s,b/s];}
+function payout(stake,ml){ml=Number(ml);const profit=ml<0?stake*(100/Math.abs(ml)):stake*(ml/100);return stake+profit;}
+document.getElementById('go').onclick=()=>{const ml=Number(document.getElementById('ml').value),opp=Number(document.getElementById('opp').value),stake=Number(document.getElementById('stake').value);const pA=p(ml),pB=p(opp);if(pA==null||pB==null)return document.getElementById('out').textContent='Need both MLs';const[f]=norm(pA,pB);const ret=payout(stake,ml);const EV=f*ret-(1-f)*stake;document.getElementById('out').textContent=JSON.stringify({fair_win_pct:(f*100).toFixed(2)+'%',total_return:ret.toFixed(2),...
+</script></body></html>
